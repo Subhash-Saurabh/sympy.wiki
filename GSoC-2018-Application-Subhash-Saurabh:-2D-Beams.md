@@ -24,3 +24,5 @@ I am currently using Ubuntu 14.04 LTS and Atom as my primary text editor.
 ### Introduction
 In GSOC 2016 Continuum mechanics package was added to sympy. In this project I plan to improve this package.
 I have also taken courses such as Solid Mechanics, Structural Engineering (I & II) that will help me in implementing the project. 
+### Plan and Prototype
+#### 1. Plotting of shear force, bending moment, slope and deflection
