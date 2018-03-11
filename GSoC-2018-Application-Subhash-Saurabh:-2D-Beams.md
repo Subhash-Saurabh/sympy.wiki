@@ -14,8 +14,13 @@
 **Timezone**: IST (UTC +5:30)
 
 ### Personal Background
-My name is Subhash Saurabh a third year undergraduate at IIT Guwahati,India.  I was very much interested in learning Mathematics since my high schools. After joining the university, I got exposed towards the field of Computer Science and I was very much interested in it. Even though my major is in Civil Engineering I have therefore taken many courses related to Computer Science and Mathematics such as Probability and Statistics , Real and Complex Analysis, Data Structures and Algorithms and Machine Learning. 
+My name is Subhash Saurabh a third year undergraduate at IIT Guwahati,India.  I was very much interested in learning Mathematics since my high schools. After joining the university, I got exposed towards the field of Computer Science and I was very much interested in it. Even though my major is in Civil Engineering I have therefore taken many courses related to Computer Science and Mathematics such as Probability and Statistics , Real and Complex Analysis, Data Structures and Algorithms and Machine Learning.
 
 ## Programming Details
 ### Platform
-I am currently using Ubuntu 14.04 LTS and Atom as my primary text editor 
+I am currently using Ubuntu 14.04 LTS and Atom as my primary text editor.
+
+## Project
+### Introduction
+In GSOC 2016 Continuum mechanics package was added to sympy. In this project I plan to improve this package.
+I have also taken courses such as Solid Mechanics, Structural Engineering (I & II) that will help me in implementing the project. 
