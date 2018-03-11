@@ -27,9 +27,14 @@ I have also taken courses such as Solid Mechanics, Structural Engineering (I & I
 ### Plan and Prototype
 #### 1. Plotting of shear force, bending moment, slope and deflection
 Methods like `plot_shear_force()`, `plot_bending_moment()`, `plot_deflection()`, `plot_slope()` will be implemented which returns plots of shear force, bending moment, deflection and slope respectively.
+
 **Implementation**
+
 For `plot_shear_force()`
 1. First compute shear_force using the method `shear_force()` .
 2. Using offset value of Singularity Function compute equation of shear_force in piecewise form.
 3. Using plot class of plotting module plot the shear_force.
+
 Other plotting method will also be implemented in the same way.
+
+#### 2. Influence Line Diagram(ILD)
