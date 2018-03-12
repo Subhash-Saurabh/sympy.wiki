@@ -98,4 +98,5 @@ The expected API will be
 >>> b.second_moment
 16
 ```
-#### 5. Implementation of JointBeam class
+#### 5. Implementation of Beam3D class
+Implement a Beam3D class
