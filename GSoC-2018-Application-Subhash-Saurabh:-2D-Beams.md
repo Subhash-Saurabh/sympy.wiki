@@ -48,6 +48,7 @@ The expected API would be
 -3
 ```
 Similar behavior is expected for bending_moment, slope and deflection.
+
 #### 3. Influence Line Diagram (ILD)
 
 **Theory**
@@ -59,14 +60,18 @@ Influence lines can be plotted by deriving the general equations based on singul
 
 **Implementation**
 
-A method `ild` will be implemented which takes the argument as position of beam and return the ILD for shear force and bending moment.
+A method `ild` will be implemented which takes the argument as position of beam and return the ILD for shear force and bending moment in form of a list.
 Another method `plot_ild` will be implemented which takes the argument as position of beam and plot the ILD for shear force and bending moment. 
 
 1. First the given load is applied at any arbitrary position on the beam (say x0).
 2. Then shear force and bending moment can be calculated in terms of x0 and singularity function.
 3. Then we can use the plotting module to plot the ILD.
 
-The expected API would be
+**Example**
+Let us consider a beam of length 10 meter. A 5 unit moving point load is applied on the beam. Find the ild at 6 meter of the beam. 
+The expected API would be (assuming beam object is created and forces applied)
 ```
->>> b.ild()
+>>> b.ild(6)
+[5*SingularityFunction(6, x, 0) + 0.5*x - 5, 5*SingularityFunction(6, x, 1) + 3*x - 30 ]
+
 ```
