@@ -24,6 +24,7 @@ I am currently using Ubuntu 14.04 LTS and Atom as my primary text editor.
 ### Introduction
 In GSOC 2016 Continuum mechanics package was added to sympy. In this project I plan to improve this package.
 I have also taken courses such as Solid Mechanics, Structural Engineering (I & II) that will help me in implementing the project. 
+
 ### Plan and Prototype
 #### 1. Plotting of shear force, bending moment, slope and deflection
 Methods like `plot_shear_force()`, `plot_bending_moment()`, `plot_deflection()`, `plot_slope()` will be implemented which returns plots of shear force, bending moment, deflection and slope respectively.
@@ -36,8 +37,18 @@ For `plot_shear_force()`
 3. Using plot class of plotting module plot the shear_force.
 
 Other plotting method will also be implemented in the same way.
+#### 2. Computation of shear force, bending moment, slope, deflection at any point on the beam.
+Currently the methods `shear_force`, `bending_moment`, `slope` and `deflection` returns only the equation. Modification will be done to these function such that they can also take position of beam as argument and return the respective values of equation at that point of beam.
+The expected API would be
+```
+>>> b.shear_force()
+-3*SingularityFunction(x, 0, 0) + 6*SingularityFunction(x, 2, 1) - 9*SingularityFunction(x, 4, 0)
 
-#### 2. Influence Line Diagram(ILD)
+>>> b.shear_force(2)
+-3
+```
+Similar behavior is expected for bending_moment, slope and deflection.
+#### 3. Influence Line Diagram (ILD)
 
 **Theory**
 
@@ -46,11 +57,16 @@ It represents the variation of either the reaction, shear, moment, or deflection
 
 Influence lines can be plotted by deriving the general equations based on singularity function.
 
-** Implementation **
+**Implementation**
 
-A method `compute_ild` will be implemented which takes the argument as position of beam and plots the ILD for shear force and bending moment.
+A method `ild` will be implemented which takes the argument as position of beam and return the ILD for shear force and bending moment.
+Another method `plot_ild` will be implemented which takes the argument as position of beam and plot the ILD for shear force and bending moment. 
 
 1. First the given load is applied at any arbitrary position on the beam (say x0).
 2. Then shear force and bending moment can be calculated in terms of x0 and singularity function.
-3. Then we can use the plotting module to print the ILD.
+3. Then we can use the plotting module to plot the ILD.
 
+The expected API would be
+```
+>>> b.ild()
+```
