@@ -38,3 +38,12 @@ For `plot_shear_force()`
 Other plotting method will also be implemented in the same way.
 
 #### 2. Influence Line Diagram(ILD)
+
+**Theory**
+
+An influence line is a diagram whose ordinates, which are plotted as a function of distance along the span, give the value of an internal force, a reaction, or a displacement at a particular point in a structure as a unit load move across the structure. 
+It represents the variation of either the reaction, shear, moment, or deflection at a specific point in a member as a unit concentrated force moves over the member.
+
+Influence lines can be plotted by deriving the general equations based on singularity function.
+For example let us consider a simply supported beam of length 10 meter and we have to plot the influence line for shear force and bending moment at a point which is at 6 meter and for one of the reaction when a unit load is applied.
+![](https://drive.google.com/open?id=1DNSfnWM6UthOBdIRrVjG9RGcRyAVO_cY)
