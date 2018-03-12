@@ -68,10 +68,34 @@ Another method `plot_ild` will be implemented which takes the argument as positi
 3. Then we can use the plotting module to plot the ILD.
 
 **Example**
+
 Let us consider a beam of length 10 meter. A 5 unit moving point load is applied on the beam. Find the ild at 6 meter of the beam. 
+
 The expected API would be (assuming beam object is created and forces applied)
 ```
 >>> b.ild(6)
 [5*SingularityFunction(6, x, 0) + 0.5*x - 5, 5*SingularityFunction(6, x, 1) + 3*x - 30 ]
 
 ```
+
+#### 4. Second moment of inertia of beam
+
+In PR [#13939](https://github.com/sympy/sympy/pull/13939) calculation of second moment of inertia for polygon was added. Also in PR [#14434](https://github.com/sympy/sympy/pull/14434) a shape class is suggested that can create many more non polygon shape and compute its second moment of inertia. Therefore method `set_second_moment`  will be implemented that takes a list as argument and sets the second moment of inertia of the beam.
+The argument can be
+```
+['Rectangle', height, thickness]
+['Polygon', [list of coordinates of polygon]]
+['Circle', radius]
+['Ellipse', hradius, vradius]
+An object of shape class            assuming the proposed PR gets merged .
+```
+
+
+The expected API will be 
+```
+>>> b = Beam(4,E,I)
+>>> b.set_second_moment(['Rectangle',4,3])
+>>> b.second_moment
+16
+```
+#### 5. Implementation of JointBeam class
