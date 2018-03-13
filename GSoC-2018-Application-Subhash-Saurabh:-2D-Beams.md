@@ -237,7 +237,7 @@ Bernoulli-Euler beam is governed by the following equations
  
 ##### Implemetation
 1. Method `boundary_condition` will be implemented that will allow the user to specify the boundary conditions.
-2. Method solve() will be implemented that will solve the beam and provide the unknown slope ,deflection, force and moment at any point.
+2. Method solve_beam() will be implemented that will solve the beam and provide the unknown slope ,deflection, force and moment at any point.
   * We will first shift the axes to principle axes and origin to bending center.
   * Using the new axes our equations will reduce to three subsystems.
   * Each subsystem will then be solved using the boundary_conditions.
@@ -245,3 +245,35 @@ Bernoulli-Euler beam is governed by the following equations
 4. Method `displacement()` will be implemented which will take the position on beam as argument and return the five dimensional vector(e<sub>x</sub>, e<sub>y</sub>, e<sub>z</sub>, slope<sub>y</sub>, slope<sub>z</sub>).
 
 ### Timeline
+#### Community Bonding Period(23 April - 13 May)
+#### Week 1 & 2(14 May - 27 May)
+* Implement the plotting of shear_force, bending_moment, slope, deflection.
+* PR will be submitted at the end of week 1 that will contain the mentioned functionality, tests and                    documentation.
+* It will be made sure that plotting works for both determinate and indeterminate beams.
+#### Week 3 (28 May - 3 June)
+* `shear_force`, `bending_moment`, `deflection`, `slope` methods will be modified as mentioned in the plan.
+* Appropriate test and documentation will be added.
+#### Week 4 (4 June - 10 June)
+* In this week `apply_moving_load` method will be implemented that will be necessary for ILD.
+* In this week itself work will also start on implementing `ild` method.
+#### Week 5 & 6 (11 June - 24 June)
+* In these two week `ild`, `max_shear_force` and `max_bending_moment` method will be implemented.
+* The `ild` method will be able to compute ild for all loading conditions(order = -2,-1,0,1,2).
+* It will also work for fixed loading + moving load condition.
+* Proper test and documentation will also be added.
+#### Week 7 (25 June - 1 July)
+* In this week `plot_ild` method will be implemented that can plot the ild.
+* Also `set_bending_moment` method will be implemented.
+#### Week 8 & 9(2 July - 15 July)
+* In these two weeks `CrossSection` class will be implemented.
+* All methods of of CrossSection class `area`,`shear_area`,`static_moment`,`moment_of_inertia`,`bending_center`,`rotation_principle_axis`,`moment_about_principle_axis` will be implemented.
+* All tests and documentation will also be added.
+#### Week 10 & 11 (16 July - 29 July)
+* In these two weeks `3DBeam` Class will be implemented.
+* All the methods `boundary_condition()`, `solve_beam()`, `force()`, `displacement()` will be implemented.
+* All the tests and documentation will also be added.
+#### Week 12 (30 July - 5 August)
+* Any remaining work will be completed.
+#### Week 13 (6 August - 14 August)
+
+**Final Submission** 
