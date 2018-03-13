@@ -18,8 +18,44 @@ My name is Subhash Saurabh a third year undergraduate at IIT Guwahati,India.  I 
 
 ## Programming Details
 ### Platform
-I am currently using Ubuntu 14.04 LTS and Atom as my primary text editor.
+I am currently using Ubuntu 14.04 LTS and Atom as my primary text editor as it is open source, there are many plugins available and most important it has autocomplete feature which helps to write code faster. 
 
+### Experience
+I have 2+ year of experience with python and I have used it for Data Science(pandas, numpy, sklearn) , web scrapping (BeautifulSoup), and for many other programming related work. One of the projects that I did related to programming is [Genome Assembling](https://www.coursera.org/learn/assembling-genomes) (designing an algorithm to find the genome from its read).
+I have a good level of understanding of git and I think it will be sufficient to complete this project.
+
+One of the most interesting feature of sympy is it's ability to solve indefinite integrals.
+For example
+```
+>>> Integral(x**4*sin(3*x),x).doit()
+-x**4*cos(3*x)/3 + 4*x**3*sin(3*x)/9 + 4*x**2*cos(3*x)/9 - 8*x*sin(3*x)/27 - 8*cos(3*x)/81
+```
+
+## Contributions
+I got introduced to sympy in Nov 2017. Since then I have made several pull request to the sympy repository.
+Here is the list of my pull request.
+### Merged
+* [Added simplification of mul having args as units, prefixes and other arguments](https://github.com/sympy/sympy/pull/14403)
+* [Corrected latex printing of units containing underscores](https://github.com/sympy/sympy/pull/14271)
+* [Faster implementation of sample function in drv_types ](https://github.com/sympy/sympy/pull/14236)
+* [Made changes to resolve errors with mul and div in prefixes](https://github.com/sympy/sympy/pull/14002)
+* [ Fixed issue of wrong prefixes under multiplication](https://github.com/sympy/sympy/pull/13983)
+* [Made changes to ensure no precision loss of Float on computing Jordan_form](https://github.com/sympy/sympy/pull/13982)
+* [Removed backslash-escaping of square brackets](https://github.com/sympy/sympy/pull/13971)
+* [Added abbreviated printing for units](https://github.com/sympy/sympy/pull/13962)
+* [Resolved error during substitution of Quantities](https://github.com/sympy/sympy/pull/13855)
+* [Fixed a typo in mechanics documentation](https://github.com/sympy/sympy/pull/13837)
+* [Added angular quantities printing in latex and pretty](https://github.com/sympy/sympy/pull/13806)
+* [User defined values in mul_symbol in latex](https://github.com/sympy/sympy/pull/13798)
+* [Implemented presentation mathML printer](https://github.com/sympy/sympy/pull/13794)
+* [Fixed issue of simplify error in sinc](https://github.com/sympy/sympy/pull/13761)
+* [Fixed Documentation of gamma function](https://github.com/sympy/sympy/pull/13748)
+* [Fix missing parentheses in LaTex and pprint output](https://github.com/sympy/sympy/pull/13673)
+
+### Unmerged
+* [Added support of continuum_mechanics with units](https://github.com/sympy/sympy/pull/14409)
+* [Added ascii printing for symbols](https://github.com/sympy/sympy/pull/13964)
+* [Fix Problem with substitution and paranthesis handling](https://github.com/sympy/sympy/pull/13734) (**Sympy's Turn**)
 ## Project
 ### Introduction
 In GSOC 2016 Continuum mechanics package was added to sympy. In this project I plan to improve this package.
