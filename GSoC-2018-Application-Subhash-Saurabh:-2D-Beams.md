@@ -93,24 +93,37 @@ An influence line is a diagram whose ordinates, which are plotted as a function 
 It represents the variation of either the reaction, shear, moment, or deflection at a specific point in a member as a unit concentrated force moves over the member.
 
 Influence lines can be plotted by deriving the general equations based on singularity function.
+1. First the given moving load is applied at any arbitrary position on the beam (say x0).
+2. Then shear force and bending moment can be calculated in terms of x0 and singularity function.
+3. Then we substitute value of x in singularity function by the point where ild has to be calculated. 
 
 **Implementation**
 
-A method `ild` will be implemented which takes the argument as position of beam and return the ILD for shear force and bending moment in form of a list.
-Another method `plot_ild` will be implemented which takes the argument as position of beam and plot the ILD for shear force and bending moment. 
-
-1. First the given load is applied at any arbitrary position on the beam (say x0).
-2. Then shear force and bending moment can be calculated in terms of x0 and singularity function.
-3. Then we can use the plotting module to plot the ILD.
+1. A method `apply_moving_load` will be implemented that will apply a moving load on the beam. This method will take two argument magnitude of force applied and order (if order is -2,-1) or magnitude of force ,length on which force is applied and order (if order is 0,1,2).
+2. A method `ild` will be implemented which takes the argument as position of beam and return the ILD for shear force and bending moment in form of a list.
+3. Methods like `max_shear_force` and `max_bending_moment` will be implemented that will return the maximum shear force and maximum bending moment at a point in case of moving load. 
+4. Another method `plot_ild` will be implemented which takes the argument as position of beam and plot the ILD for shear force and bending moment. 
 
 **Example**
 
 Let us consider a beam of length 10 meter. A 5 unit moving point load is applied on the beam. Find the ild at 6 meter of the beam. 
 
-The expected API would be (assuming beam object is created and forces applied)
+The expected API would be
 ```
+>>> b = Beam(10,'E','I')
+
+>>> b.apply_load(R1,0,-1)
+
+>>> b.apply_load(R2,0,-1)
+
+>>> b.apply_moving_load(5,-1)
+
+>>> b.bc_deflection = [(0,0),(10,0)]
+
 >>> b.ild(6)
 [5*SingularityFunction(6, x, 0) + 0.5*x - 5, 5*SingularityFunction(6, x, 1) + 3*x - 30 ]
+
+>>> b.max_shear_force()
 
 ```
 
@@ -135,4 +148,32 @@ The expected API will be
 16
 ```
 #### 5. Implementation of Beam3D class
-Implement a Beam3D class
+
+**Cross-section class**
+
+##### Theory
+`CrossSection` class will be implemented that can compute various parameters that are needed for 3D analysis of beam. 
+* The shear area is a calculated reduction of a cross-sectional area. By using this value, we can consider the shear deformation when determining the internal forces. The shear areas calculated will only be used to determine the internal forces.
+* The static moment of area simply measures the distribution of a beam sections's area relative to an axis. It is calculated by taking the summation of all areas, multiplied by its distance from a particular axis.
+* Bending centre is the point on the cross-section through which if normal force is applied then only a uniform axial displacement is induced over the cross-section.
+* The principal axes of the cross section are defined as the rectangular axes for which the product of inertia vanishes(I<sub>yz</sub> = 0). 
+
+##### Implementation
+1. Method `area` will be implemented that can compute the area of cross-section.
+2. Method `shear_area` will be implemented that will compute the shear area of the cross-section(A<sub>y</sub>,A<sub>z</sub>).
+3. Method `static_moment` will be implemented that will compute the static moment of the cross-sectional area(S<sub>y</sub>,S<sub>z</sub>).
+4. Method `moment_of_inertia` will be implemented that will calculate the three moment of inertia (I<sub>yy</sub>, I<sub>yz</sub>, I<sub>zz</sub>).
+5. Method `bending_center` will be implemented that will compute the bending center of the beam (y<sub>B</sub>,z<sub>B</sub>).
+6. Method `rotation_principle_axis` will be implemented that will return the rotation matrix required to shift current axes to principle axes.
+6. Method `moment_about_principle_axis` will be implemented that will compute the moment_of_inertia taking bending center as origin and principle axes orientation.
+
+
+Expected API
+```
+>>> p1,p2,p3,p4 = [(0, 0), (2, 0), (0, 1), (2, 1)]
+>>> c = CrossSection(Polygon(p1,p2,p3,p4))
+>>> c.area()
+2
+>>> c.shear_area()
+>>> c.static_moment()
+```
