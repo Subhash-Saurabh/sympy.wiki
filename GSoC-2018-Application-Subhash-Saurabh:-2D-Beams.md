@@ -228,6 +228,12 @@ where the double index _yy_ on the bending moment of inertia has been replaces b
 
 Similarly, the flexural deformations in the z-directions are determined by
 ![z_timoshenko](https://image.ibb.co/ffe8vH/z_timoshenko.png)
+
+2. Bernoulli-Euler Beam
+Bernoulli-Euler beam is governed by the following equations
+
+![euler_bernoulli](https://image.ibb.co/dYK59c/euler_bernoulli.png)
+
  
 ##### Implemetation
 1. Method `boundary_condition` will be implemented that will allow the user to specify the boundary conditions.
