@@ -111,20 +111,16 @@ Let us consider a beam of length 10 meter. A 5 unit moving point load is applied
 The expected API would be
 ```
 >>> b = Beam(10,'E','I')
-
 >>> b.apply_load(R1,0,-1)
-
 >>> b.apply_load(R2,0,-1)
-
 >>> b.apply_moving_load(5,-1)
-
 >>> b.bc_deflection = [(0,0),(10,0)]
 
 >>> b.ild(6)
 [5*SingularityFunction(6, x, 0) + 0.5*x - 5, 5*SingularityFunction(6, x, 1) + 3*x - 30 ]
 
 >>> b.max_shear_force()
-
+-3
 ```
 
 #### 4. Second moment of inertia of beam
@@ -158,12 +154,13 @@ The expected API will be
 * Bending centre is the point on the cross-section through which if normal force is applied then only a uniform axial displacement is induced over the cross-section.
 * The principal axes of the cross section are defined as the rectangular axes for which the product of inertia vanishes(I<sub>yz</sub> = 0). 
 
+Calculating Moment about principle axes taking bending center as origin is important for 3D analysis of beams.
 ##### Implementation
 1. Method `area` will be implemented that can compute the area of cross-section.
-2. Method `shear_area` will be implemented that will compute the shear area of the cross-section(A<sub>y</sub>,A<sub>z</sub>).
-3. Method `static_moment` will be implemented that will compute the static moment of the cross-sectional area(S<sub>y</sub>,S<sub>z</sub>).
+2. Method `shear_area` will be implemented that will compute the shear area of the cross-section(A<sub>y</sub>, A<sub>z</sub>).
+3. Method `static_moment` will be implemented that will compute the static moment of the cross-sectional area(S<sub>y</sub>, S<sub>z</sub>).
 4. Method `moment_of_inertia` will be implemented that will calculate the three moment of inertia (I<sub>yy</sub>, I<sub>yz</sub>, I<sub>zz</sub>).
-5. Method `bending_center` will be implemented that will compute the bending center of the beam (y<sub>B</sub>,z<sub>B</sub>).
+5. Method `bending_center` will be implemented that will compute the bending center of the beam (y<sub>B</sub>, z<sub>B</sub>).
 6. Method `rotation_principle_axis` will be implemented that will return the rotation matrix required to shift current axes to principle axes.
 6. Method `moment_about_principle_axis` will be implemented that will compute the moment_of_inertia taking bending center as origin and principle axes orientation.
 
@@ -175,5 +172,31 @@ Expected API
 >>> c.area()
 2
 >>> c.shear_area()
+[1.66666666666667, 1.66666666666667]
+
 >>> c.static_moment()
+[]
+
+>>> c.moment_of_inertia()
+[]
+
+>>> c.bending_center()
+[]
+
+>>> c.rotation_principle_axis()
+Matrix()
+
+>>> c.moment_about_principle_axis()
+[]
 ```
+
+**3DBeam Class**
+The 3D beam class can be instantiated by passing four arguments length of beam, Cross-section of beam (A cross-section object) and Elasticity of Beam and a fourth optional argument specifying whether the Beam is to be modeled by Timoshenko or Bernoulli-Euler theory. The default value will be set to 'Bernoulli-Euler'.
+```
+>>> p1,p2,p3,p4 = [(0, 0), (2, 0), (0, 1), (2, 1)]
+>>> c = CrossSection(Polygon(p1,p2,p3,p4))
+>>> b = 3DBeam(10,c,E,'Timoshenko')
+```
+
+##### Theory
+* 
