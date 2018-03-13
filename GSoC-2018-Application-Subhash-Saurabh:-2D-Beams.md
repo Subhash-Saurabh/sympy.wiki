@@ -191,6 +191,7 @@ Matrix()
 ```
 
 **3DBeam Class**
+
 The 3D beam class can be instantiated by passing four arguments length of beam, Cross-section of beam (A cross-section object) and Elasticity of Beam and a fourth optional argument specifying whether the Beam is to be modeled by Timoshenko or Bernoulli-Euler theory. The default value will be set to 'Bernoulli-Euler'.
 ```
 >>> p1,p2,p3,p4 = [(0, 0), (2, 0), (0, 1), (2, 1)]
@@ -198,5 +199,13 @@ The 3D beam class can be instantiated by passing four arguments length of beam, 
 >>> b = 3DBeam(10,c,E,'Timoshenko')
 ```
 
-##### Theory
-* 
+##### Implemetation
+1. Method `boundary_condition` will be implemented that will allow the user to specify the boundary conditions.
+2. Method solve() will be implemented that will solve the beam and provide the unknown slope ,deflection, force and moment at any point.
+  * We will first shift the axes to principle axes and origin to bending center.
+  * Using the new axes our equations will reduce to three subsystems.
+  * Each subsystem will then be solved using the boundary_conditions.
+3. Method `force()` will be implemented which will take the position on beam as argument and return the five dimensional vector(Q<sub>x</sub>, Q<sub>y</sub>, Q<sub>z</sub>, M<sub>y</sub>, M<sub>z</sub>). 
+4. Method `displacement()` will be implemented which will take the position on beam as argument and return the five dimensional vector(e<sub>x</sub>, e<sub>y</sub>, e<sub>z</sub>, slope<sub>y</sub>, slope<sub>z</sub>).
+
+### Timeline
