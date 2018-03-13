@@ -97,6 +97,10 @@ Influence lines can be plotted by deriving the general equations based on singul
 2. Then shear force and bending moment can be calculated in terms of x0 and singularity function.
 3. Then we substitute value of x in singularity function by the point where ild has to be calculated. 
 
+For example 
+
+![example on ILD](https://image.ibb.co/i24QaH/image.png)
+
 **Implementation**
 
 1. A method `apply_moving_load` will be implemented that will apply a moving load on the beam. This method will take two argument magnitude of force applied and order (if order is -2,-1) or magnitude of force ,length on which force is applied and order (if order is 0,1,2).
@@ -106,18 +110,18 @@ Influence lines can be plotted by deriving the general equations based on singul
 
 **Example**
 
-Let us consider a beam of length 10 meter. A 5 unit moving point load is applied on the beam. Find the ild at 6 meter of the beam. 
+Let us consider a beam of length 10 meter. A unit moving point load is applied on the beam. Find the ild at 6 meter of the beam. 
 
 The expected API would be
 ```
 >>> b = Beam(10,'E','I')
 >>> b.apply_load(R1,0,-1)
 >>> b.apply_load(R2,0,-1)
->>> b.apply_moving_load(5,-1)
+>>> b.apply_moving_load(1,-1)
 >>> b.bc_deflection = [(0,0),(10,0)]
 
 >>> b.ild(6)
-[5*SingularityFunction(6, x, 0) + 0.5*x - 5, 5*SingularityFunction(6, x, 1) + 3*x - 30 ]
+[SingularityFunction(6, x, 0) + 0.1*x - 1, SingularityFunction(6, x, 1) + 0.6*x - 6 ]
 
 >>> b.max_shear_force()
 -3
@@ -150,9 +154,19 @@ The expected API will be
 ##### Theory
 `CrossSection` class will be implemented that can compute various parameters that are needed for 3D analysis of beam. 
 * The shear area is a calculated reduction of a cross-sectional area. By using this value, we can consider the shear deformation when determining the internal forces. The shear areas calculated will only be used to determine the internal forces.
+![shear_area](https://image.ibb.co/j7TU2x/shear_area.png)
 * The static moment of area simply measures the distribution of a beam sections's area relative to an axis. It is calculated by taking the summation of all areas, multiplied by its distance from a particular axis.
+
+  ![static_moment](https://image.ibb.co/hS6Ghx/static_moment.png)
+
 * Bending centre is the point on the cross-section through which if normal force is applied then only a uniform axial displacement is induced over the cross-section.
+
+  ![bending_center](https://image.ibb.co/c8fZ2x/bending_center.png)
+
 * The principal axes of the cross section are defined as the rectangular axes for which the product of inertia vanishes(I<sub>yz</sub> = 0). 
+Moment about principle axes can be related to moment about original axis as
+
+  ![moment_about_principle_axes](https://image.ibb.co/eGVj2x/moment_about_principle_axes.png)
 
 Calculating Moment about principle axes taking bending center as origin is important for 3D analysis of beams.
 ##### Implementation
@@ -199,6 +213,22 @@ The 3D beam class can be instantiated by passing four arguments length of beam, 
 >>> b = 3DBeam(10,c,E,'Timoshenko')
 ```
 
+**Theory**
+
+1. Timoshenko beams
+
+Axial deformation is governed by
+
+![x_timoshenko](https://image.ibb.co/ei4mhx/axial_timoshenko.png)
+
+whereas bending deformation in the y-direction is defined by the coupled equations
+![y_timoshenko](https://image.ibb.co/b2G5aH/y_timoshenko.png)
+
+where the double index _yy_ on the bending moment of inertia has been replaces by a single index _y_ in order to indicate that the principal-axes coordinates are utilised.
+
+Similarly, the flexural deformations in the z-directions are determined by
+![z_timoshenko](https://image.ibb.co/ffe8vH/z_timoshenko.png)
+ 
 ##### Implemetation
 1. Method `boundary_condition` will be implemented that will allow the user to specify the boundary conditions.
 2. Method solve() will be implemented that will solve the beam and provide the unknown slope ,deflection, force and moment at any point.
