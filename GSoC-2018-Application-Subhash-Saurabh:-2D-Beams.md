@@ -205,7 +205,7 @@ Matrix()
 
 **3DBeam Class**
 
-The 3D beam class can be instantiated by passing five arguments length of beam, Cross-section of beam (A cross-section object) and Elasticity of Beam , Shear modulus of beam and a fifth optional argument specifying whether the Beam is to be modeled by Timoshenko or Bernoulli-Euler theory. The default value will be set to 'Bernoulli-Euler'.
+The 3D beam class can be instantiated by passing five arguments length of beam, Cross-section of beam (A cross-section object), Elasticity of Beam, Shear modulus of beam and a fifth optional argument specifying whether the Beam is to be modeled by Timoshenko or Bernoulli-Euler theory. The default value will be set to 'Bernoulli-Euler'.
 ```
 >>> E, G = symbols('E, G')
 >>> p1, p2, p3, p4 = [(0, 0), (2, 0), (0, 1), (2, 1)]
@@ -214,9 +214,10 @@ The 3D beam class can be instantiated by passing five arguments length of beam, 
 ```
 
 **Theory**
+
 When we take (x, y, z) - coordinate system as principal axes coordinate system with origin at the bending center the Benoulli-Euler and Timoshenko beam reduce into following subsystem.
 
-1. Timoshenko beams
+1. **Timoshenko beams**
 
 Axial deformation is governed by
 
@@ -230,7 +231,7 @@ where the double index _yy_ on the bending moment of inertia has been replaces b
 Similarly, the flexural deformations in the z-directions are determined by
 ![z_timoshenko](https://image.ibb.co/ffe8vH/z_timoshenko.png)
 
-2. Bernoulli-Euler Beam
+2. **Bernoulli-Euler Beam**
 Bernoulli-Euler beam is governed by the following equations
 
 ![euler_bernoulli](https://image.ibb.co/dYK59c/euler_bernoulli.png)
@@ -246,7 +247,11 @@ Bernoulli-Euler beam is governed by the following equations
 4. Method `displacement()` will be implemented which will take the position on beam as argument and return the five dimensional vector(e<sub>x</sub>, e<sub>y</sub>, e<sub>z</sub>, slope<sub>y</sub>, slope<sub>z</sub>).
 
 ### Timeline
+My end-sem exams will get over on 5th May and my college will reopen on 24 July.Therefore I will be able to contribute 40-45 hours weekly to my project. Even after my college opens work load will be fairly less for initial weeks and therefore I will be able to complete my project.
+
 #### Community Bonding Period(23 April - 13 May)
+* During this period I will get myself familiar with the plotting module, Integration module and other modules that that will be required in my project . I will make sure that all unmerged PR (such as proposed shape class, indeterminate beams etc) relating to my project gets merged with addition/changes if required. During this period I will also discuss the project with the mentors. 
+
 #### Week 1(14 May - 20 May)
 * Implement the plotting of shear_force, bending_moment, slope, deflection.
 * PR will be submitted at the end of week 1 that will contain the mentioned functionality, tests and                    documentation.
