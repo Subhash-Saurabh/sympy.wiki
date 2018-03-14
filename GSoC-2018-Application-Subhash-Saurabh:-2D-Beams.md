@@ -161,6 +161,7 @@ Expected API
 >>> c = CrossSection(Polygon(p1,p2,p3,p4))
 >>> c.area()
 2
+
 >>> c.shear_area()
 [1.66666666666667, 1.66666666666667]
 
@@ -168,7 +169,7 @@ Expected API
 [1, 2]
 
 >>> c.moment_of_inertia()
-[]
+[2.66666666666667, 1, 0.66666666666667]
 
 >>> c.bending_center()
 [1,0.5]
@@ -236,7 +237,7 @@ Bernoulli-Euler beam is governed by the following equations
 My end-sem exams will get over on 5th May and my college will reopen on 24 July.Therefore I will be able to contribute 40-45 hours weekly to my project. Even after my college opens work load will be fairly less for initial weeks and therefore I will be able to complete my project.
 
 #### Community Bonding Period(23 April - 13 May)
-* During this period I will get myself familiar with the plotting module, Integration module and other modules that that will be required in my project . I will make sure that all unmerged PR (such as proposed shape class, indeterminate beams etc) relating to my project gets merged with addition/changes if required. During this period I will also discuss the project with the mentors. 
+* During this period I will get myself familiar with the plotting module, Integration module and other modules that that will be required in my project . I will make sure that all unmerged PR (such as proposed solution of indeterminate beams) relating to my project gets merged with addition/changes if required. During this period I will also discuss the project with the mentors. 
 
 #### Week 1(14 May - 20 May)
 * Implement the plotting of shear_force, bending_moment, slope, deflection.
@@ -255,10 +256,11 @@ My end-sem exams will get over on 5th May and my college will reopen on 24 July.
 * Proper test and documentation will also be added.
 #### Week 6 (18 June - 24 June)
 * In this week `plot_ild` method will be implemented that can plot the ild.
-* Also `set_bending_moment` method will be implemented.
+* All relevant test and documentation will be added.
 #### Week 7 & 8(25 June - 8 July)
 * In these two weeks `CrossSection` class will be implemented.
 * All methods of of CrossSection class `area`,`shear_area`,`static_moment`,`moment_of_inertia`,`bending_center`,`rotation_principle_axis`,`moment_about_principle_axis` will be implemented.
+* Also `set_bending_moment` method will be implemented.
 * All tests and documentation will also be added.
 #### Week 9 (9 July - 15 July)
 * In this weeks `3DBeam` Class will be implemented.
@@ -280,4 +282,5 @@ During Gsoc only beams without torsion will be implemented. After GSOC I plan  t
 * [GSoC 2016 Application Sampad Kumar Saha: Singularity Functions](https://github.com/sympy/sympy/wiki/GSoC-2016-Application-Sampad-Kumar-Saha%3A-Singularity-Functions) : For design of proposal
 * [Influence line](https://en.wikipedia.org/wiki/Influence_line) : ILD 
 * [http://www.uap-bd.edu/ce/anam/Anam_files/Structural%20Engineering%20I.pdf](http://www.uap-bd.edu/ce/anam/Anam_files/Structural%20Engineering%20I.pdf) : ILD
+* [List of second moments of area](https://en.wikipedia.org/wiki/List_of_second_moments_of_area) : Moment of inertia
 * [http://homes.civil.aau.dk/jc/FemteSemester/Beams3D.pdf](http://homes.civil.aau.dk/jc/FemteSemester/Beams3D.pdf) : 3D beams and Cross-Section  
