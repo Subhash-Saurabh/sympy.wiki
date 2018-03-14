@@ -62,12 +62,12 @@ In GSOC 2016 Continuum mechanics package was added to sympy. In this project I p
 
 ### Plan and Prototype
 #### 1. Plotting of shear force, bending moment, slope and deflection
-Methods like `plot_shear_force()`, `plot_bending_moment()`, `plot_deflection()`, `plot_slope()` will be implemented which will return the plots of shear force, bending moment, deflection and slope respectively.
+Methods like `plot_shear_force`, `plot_bending_moment`, `plot_deflection`, `plot_slope` will be implemented which will return the plots of shear force, bending moment, deflection and slope respectively.
 
 **Implementation**
 
-For `plot_shear_force()`
-1. First compute shear_force using the method `shear_force()` .
+For `plot_shear_force`
+1. First compute shear_force using the method `shear_force` .
 2. Using offset value of Singularity Function compute equation of shear_force in piecewise form.
 3. Using plot class of plotting module plot the shear_force.
 
