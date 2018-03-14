@@ -3,7 +3,7 @@
 ### Basic Information
 **Name** : Subhash Saurabh
 
-**University**: Indian Institute of Technology, Guwahati
+**University** : Indian Institute of Technology, Guwahati
 
 **Major**: Civil Engineering
 
@@ -14,7 +14,7 @@
 **Timezone**: IST (UTC +5:30)
 
 ### Personal Background
-My name is Subhash Saurabh a third year undergraduate at IIT Guwahati,India.  I was very much interested in learning Mathematics since my high schools. After joining the university, I got exposed towards the field of Computer Science and I was very much interested in it. Even though my major is in Civil Engineering I have therefore taken many courses related to Computer Science and Mathematics such as Probability and Statistics , Real and Complex Analysis, Data Structures and Algorithms and Machine Learning.
+My name is Subhash Saurabh a third year undergraduate at IIT Guwahati,India.  I was very much interested in learning Mathematics since my high schools. After joining the university, I got exposed towards the field of Computer Science and I was very much interested in it. Even though my major is in Civil Engineering I have therefore taken many courses related to Computer Science and Mathematics such as Probability and Statistics , Real and Complex Analysis, Data Structures and Algorithms and Machine Learning.I have also taken courses such as Solid Mechanics, Structural Engineering (I & II) that will help me in implementing the project.
 
 ## Programming Details
 ### Platform
@@ -58,8 +58,7 @@ Here is the list of my pull request.
 * [Fix Problem with substitution and paranthesis handling](https://github.com/sympy/sympy/pull/13734) (**Sympy's Turn**)
 ## Project
 ### Introduction
-In GSOC 2016 Continuum mechanics package was added to sympy. In this project I plan to improve this package.
-I have also taken courses such as Solid Mechanics, Structural Engineering (I & II) that will help me in implementing the project. 
+In GSOC 2016 Continuum mechanics package was added to sympy. In this project I plan to improve this package. 
 
 ### Plan and Prototype
 #### 1. Plotting of shear force, bending moment, slope and deflection
@@ -121,7 +120,7 @@ The expected API would be
 >>> b.bc_deflection = [(0,0),(10,0)]
 
 >>> b.ild(6)
-[-SingularityFunction(6, x, 0) - 0.1*x + 1, -SingularityFunction(6, x, 1) - 0.6*x + 6 ]
+[-1*SingularityFunction(6, x, 0) - 0.1*x + 1, -1*SingularityFunction(6, x, 1) - 0.6*x + 6 ]
 
 >>> b.max_shear_force()
 -0.6
