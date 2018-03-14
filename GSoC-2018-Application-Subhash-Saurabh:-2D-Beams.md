@@ -74,7 +74,7 @@ For `plot_shear_force`
 Other plotting method will also be implemented in the same way.
 #### 2. Computation of shear force, bending moment, slope, deflection at any point on the beam.
 Currently the methods `shear_force`, `bending_moment`, `slope` and `deflection` returns only the equation. Modification will be done to these function such that they can also take position of beam as argument and return the respective values of equation at that point of beam.
-The expected API would be
+The expected behaviour would be
 ```
 >>> b.shear_force()
 -3*SingularityFunction(x, 0, 0) + 6*SingularityFunction(x, 2, 1) - 9*SingularityFunction(x, 4, 0)
