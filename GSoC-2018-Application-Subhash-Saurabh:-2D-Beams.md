@@ -111,7 +111,7 @@ For example
 
 Let us consider a beam of length 10 meter. A unit moving point load is applied on the beam. Find the ild at 6 meter of the beam. 
 
-The expected API would be
+The expected behaviour would be
 ```
 >>> b = Beam(10,'E','I')
 >>> b.apply_load(R1,0,-1)
@@ -154,7 +154,7 @@ Calculating Moment about principle axes taking bending center as origin is impor
 5. Method `bending_center` will be implemented that will compute the bending center of the beam (y<sub>B</sub>, z<sub>B</sub>).
 6. Method `moment_about_principle_axis` will be implemented that will compute the moment_of_inertia taking bending center as origin and principle axes orientation.
 
-Expected API
+Expected output
 ```
 >>> p1,p2,p3,p4 = [(0, 0), (2, 0), (0, 1), (2, 1)]
 >>> c = CrossSection(Polygon(p1,p2,p3,p4))
@@ -180,7 +180,7 @@ Expected API
 
 Also a method `set_second_moment`  will be implemented in beam class that takes a list as argument and sets the second moment of inertia of the 2D beam.
 
-The expected API will be 
+The expected behaviour will be 
 ```
 >>> p1,p2,p3,p4 = [(0, 0), (3, 0), (0, 4), (3, 4)]
 >>> b = Beam(4,E,I)
