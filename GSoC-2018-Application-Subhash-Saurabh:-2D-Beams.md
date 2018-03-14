@@ -59,6 +59,7 @@ Here is the list of my pull request.
 ## Project
 ### Introduction
 In GSOC 2016 Continuum mechanics package was added to sympy. In this project I plan to improve this package. 
+In PR[#14467](https://github.com/sympy/sympy/pull/14467) solution for indeterminate beam has been proposed.Therefore it is not included in the proposal. However it will be made sure that beam can be solved for all indeterminate cases before GSOC starts.
 
 ### Plan and Prototype
 #### 1. Plotting of shear force, bending moment, slope and deflection
