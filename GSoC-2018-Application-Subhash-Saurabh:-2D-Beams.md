@@ -127,28 +127,7 @@ The expected API would be
 -0.6
 ```
 
-#### 4. Second moment of inertia of beam
-
-In PR [#13939](https://github.com/sympy/sympy/pull/13939) calculation of second moment of inertia for polygon was added. Also in PR [#14434](https://github.com/sympy/sympy/pull/14434) a shape class is suggested that can create many more non polygon shape and compute its second moment of inertia. Therefore method `set_second_moment`  will be implemented that takes a list as argument and sets the second moment of inertia of the beam.
-The argument can be
-```
-['Rectangle', height, thickness]
-['Polygon', [list of coordinates of polygon]]
-['Circle', radius]
-['Ellipse', hradius, vradius] .
-```
-
-
-The expected API will be 
-```
->>> b = Beam(4,E,I)
->>> b.set_second_moment(['Rectangle',4,3])
->>> b.second_moment
-16
-```
-#### 5. Implementation of 3D Beams
-
-**Cross-section class**
+### 4. Cross-section class
 
 ##### Theory
 `CrossSection` class will be implemented that can compute various parameters that are needed for 3D analysis of beam. 
@@ -174,9 +153,7 @@ Calculating Moment about principle axes taking bending center as origin is impor
 3. Method `static_moment` will be implemented that will compute the static moment of the cross-sectional area(S<sub>y</sub>, S<sub>z</sub>).
 4. Method `moment_of_inertia` will be implemented that will calculate the three moment of inertia (I<sub>yy</sub>, I<sub>yz</sub>, I<sub>zz</sub>).
 5. Method `bending_center` will be implemented that will compute the bending center of the beam (y<sub>B</sub>, z<sub>B</sub>).
-6. Method `rotation_principle_axis` will be implemented that will return the rotation matrix required to shift current axes to principle axes.
 6. Method `moment_about_principle_axis` will be implemented that will compute the moment_of_inertia taking bending center as origin and principle axes orientation.
-
 
 Expected API
 ```
@@ -188,22 +165,31 @@ Expected API
 [1.66666666666667, 1.66666666666667]
 
 >>> c.static_moment()
-[]
+[1, 2]
 
 >>> c.moment_of_inertia()
 []
 
 >>> c.bending_center()
-[]
-
->>> c.rotation_principle_axis()
-Matrix()
+[1,0.5]
 
 >>> c.moment_about_principle_axis()
-[]
+[0.66666666666667, 0.166666666666667]
 ```
 
-**3DBeam Class**
+
+Also a method `set_second_moment`  will be implemented in beam class that takes a list as argument and sets the second moment of inertia of the 2D beam.
+
+The expected API will be 
+```
+>>> p1,p2,p3,p4 = [(0, 0), (3, 0), (0, 4), (3, 4)]
+>>> b = Beam(4,E,I)
+>>> b.set_second_moment(CrossSection(Polygon(p1,p2,p3,p4)))
+>>> b.second_moment
+16
+```
+
+### 5. 3DBeam Class
 
 The 3D beam class can be instantiated by passing five arguments length of beam, Cross-section of beam (A cross-section object), Elasticity of Beam, Shear modulus of beam and a fifth optional argument specifying whether the Beam is to be modeled by Timoshenko or Bernoulli-Euler theory. The default value will be set to 'Bernoulli-Euler'.
 ```
