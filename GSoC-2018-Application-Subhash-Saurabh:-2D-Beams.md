@@ -126,7 +126,7 @@ The expected API would be
 -0.6
 ```
 
-### 4. Cross-section class
+#### 4. Cross-section class
 
 ##### Theory
 `CrossSection` class will be implemented that can compute various parameters that are needed for 3D analysis of beam. 
@@ -189,7 +189,7 @@ The expected API will be
 16
 ```
 
-### 5. 3DBeam Class
+#### 5. 3DBeam Class
 
 The 3D beam class can be instantiated by passing five arguments length of beam, Cross-section of beam (A cross-section object), Elasticity of Beam, Shear modulus of beam and a fifth optional argument specifying whether the Beam is to be modeled by Timoshenko or Bernoulli-Euler theory. The default value will be set to 'Bernoulli-Euler'.
 ```
