@@ -235,10 +235,10 @@ Bernoulli-Euler beam is governed by the following equations
 ### Timeline
 My end-sem exams will get over on 5th May and my college will reopen on 24 July.Therefore I will be able to contribute 40-45 hours weekly to my project. Even after my college opens work load will be fairly less for initial weeks and therefore I will be able to complete my project.
 
-#### Community Bonding Period(23 April - 13 May)
+#### Community Bonding Period (23 April - 13 May)
 * During this period I will get myself familiar with the plotting module, Integration module and other modules that that will be required in my project . I will make sure that all unmerged PR (such as proposed solution of indeterminate beams) relating to my project gets merged with addition/changes if required. During this period I will also discuss the project with the mentors. 
 
-#### Week 1(14 May - 20 May)
+#### Week 1 (14 May - 20 May)
 * Implement the plotting of shear_force, bending_moment, slope, deflection.
 * PR will be submitted at the end of week 1 that will contain the mentioned functionality, tests and                    documentation.
 * It will be made sure that plotting works for both determinate and indeterminate beams.
@@ -252,7 +252,7 @@ My end-sem exams will get over on 5th May and my college will reopen on 24 July.
 * In these two week `ild`, `max_shear_force` and `max_bending_moment` method will be implemented.
 * The `ild` method will be able to compute ild for all loading conditions(order = -2,-1,0,1,2).
 * It will also work for fixed loading + moving load condition.
-* Proper test and documentation will also be added.
+* Proper test and documentation will also be added.  
 #### Week 6 (18 June - 24 June)
 * In this week `plot_ild` method will be implemented that can plot the ild.
 * All relevant test and documentation will be added.
