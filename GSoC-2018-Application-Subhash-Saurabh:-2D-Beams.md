@@ -62,7 +62,7 @@ In GSOC 2016 Continuum mechanics package was added to sympy. In this project I p
 
 ### Plan and Prototype
 #### 1. Plotting of shear force, bending moment, slope and deflection
-Methods like `plot_shear_force()`, `plot_bending_moment()`, `plot_deflection()`, `plot_slope()` will be implemented which returns plots of shear force, bending moment, deflection and slope respectively.
+Methods like `plot_shear_force()`, `plot_bending_moment()`, `plot_deflection()`, `plot_slope()` will be implemented which will return the plots of shear force, bending moment, deflection and slope respectively.
 
 **Implementation**
 
@@ -88,12 +88,12 @@ Similar behavior is expected for bending_moment, slope and deflection.
 
 **Theory**
 
-An influence line is a diagram whose ordinates, which are plotted as a function of distance along the span, give the value of an internal force, a reaction, or a displacement at a particular point in a structure as a unit load move across the structure. 
-It represents the variation of either the reaction, shear, moment, or deflection at a specific point in a member as a unit concentrated force moves over the member.
+An influence line is a diagram whose ordinates, which are plotted as a function of distance along the span, give the value of an internal force at a particular point in a structure as a unit load move across the structure. 
+It represents the variation of either the reaction, shear or moment at a specific point in a member as a unit concentrated force moves over the member.
 
 Influence lines can be plotted by deriving the general equations based on singularity function.
-1. First the given moving load is applied at any arbitrary position on the beam (say x0).
-2. Then shear force and bending moment can be calculated in terms of x0 and singularity function.
+1. First the given moving load is applied at any arbitrary position on the beam (say x<sub>0</sub>).
+2. Then shear force and bending moment can be calculated in terms of x<sub>0</sub> and singularity function.
 3. Then we substitute value of x in singularity function by the point where ild has to be calculated. 
 
 For example 
@@ -171,7 +171,7 @@ Expected API
 [2.66666666666667, 1, 0.66666666666667]
 
 >>> c.bending_center()
-[1,0.5]
+[1, 0.5]
 
 >>> c.moment_about_principle_axis()
 [0.66666666666667, 0.166666666666667]
@@ -225,12 +225,12 @@ Bernoulli-Euler beam is governed by the following equations
  
 ##### Implemetation
 1. Method `boundary_condition` will be implemented that will allow the user to specify the boundary conditions.
-2. Method solve_beam() will be implemented that will solve the beam and provide the unknown slope ,deflection, force and moment at any point.
+2. Method `solve_beam` will be implemented that will solve the beam and provide the unknown slope ,deflection, force and moment at any point.
   * We will first shift the axes to principle axes and origin to bending center.
   * Using the new axes our equations will reduce to three subsystems.
   * Each subsystem will then be solved using the boundary_conditions.
-3. Method `force()` will be implemented which will take the position on beam as argument and return the five dimensional vector(Q<sub>x</sub>, Q<sub>y</sub>, Q<sub>z</sub>, M<sub>y</sub>, M<sub>z</sub>). 
-4. Method `displacement()` will be implemented which will take the position on beam as argument and return the five dimensional vector(e<sub>x</sub>, e<sub>y</sub>, e<sub>z</sub>, slope<sub>y</sub>, slope<sub>z</sub>).
+3. Method `force` will be implemented which will take the position on beam as argument and return the five dimensional vector(Q<sub>x</sub>, Q<sub>y</sub>, Q<sub>z</sub>, M<sub>y</sub>, M<sub>z</sub>). 
+4. Method `displacement` will be implemented which will take the position on beam as argument and return the five dimensional vector(e<sub>x</sub>, e<sub>y</sub>, e<sub>z</sub>, slope<sub>y</sub>, slope<sub>z</sub>).
 
 ### Timeline
 My end-sem exams will get over on 5th May and my college will reopen on 24 July.Therefore I will be able to contribute 40-45 hours weekly to my project. Even after my college opens work load will be fairly less for initial weeks and therefore I will be able to complete my project.
@@ -282,4 +282,5 @@ During Gsoc only beams without torsion will be implemented. After GSOC I plan  t
 * [Influence line](https://en.wikipedia.org/wiki/Influence_line) : ILD 
 * [http://www.uap-bd.edu/ce/anam/Anam_files/Structural%20Engineering%20I.pdf](http://www.uap-bd.edu/ce/anam/Anam_files/Structural%20Engineering%20I.pdf) : ILD
 * [List of second moments of area](https://en.wikipedia.org/wiki/List_of_second_moments_of_area) : Moment of inertia
+* [http://old.ceric.net/old_data/trend/data/new/FEA%20KOREA/ShearArea.pdf](http://old.ceric.net/old_data/trend/data/new/FEA%20KOREA/ShearArea.pdf) : Shear Area
 * [http://homes.civil.aau.dk/jc/FemteSemester/Beams3D.pdf](http://homes.civil.aau.dk/jc/FemteSemester/Beams3D.pdf) : 3D beams and Cross-Section  
