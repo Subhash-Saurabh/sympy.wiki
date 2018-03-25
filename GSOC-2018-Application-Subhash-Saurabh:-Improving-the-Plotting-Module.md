@@ -58,9 +58,28 @@ Here is the list of my pull request.
 * [Fix Problem with substitution and paranthesis handling](https://github.com/sympy/sympy/pull/13734) (**Sympy's Turn**)
 
 ## Project
-### 1. Adding `Mayavi` as Backend for 3D Plotting.
+### 1. Adding Mayavi as Backend for 3D Plotting.
  Mayavi is a tool for easy and interactive visualization of data, with seamless integration with Python scientific libraries.
 `Matplotlib` does not work well with volumes (as opposed to surfaces) therefore it is important to add `Mayavi` as a backend.
 The idea to add mayavi was also proposed in issue[#6567](https://github.com/sympy/sympy/issues/6567).
 
 Therefore class `MayaviBackend` will be implemented in plotting/plot.py. Addition of this backend will enable better plotting of `3DContourPlot`.
+
+### 2. Adding Bokeh as Backend for 2D Plotting.
+Bokeh is a Python interactive visualization library that targets modern web browsers for presentation.This was also mentioned in issue [#11469](https://github.com/sympy/sympy/issues/11469).
+
+### 3. 2D and 3D Density Plots.
+A Density Plot visualizes the distribution of data over a continuous interval or time period. It is a variation of a Histogram that uses kernel smoothing to plot values, allowing for smoother distributions by smoothing out the noise.
+
+         ![DensityPlot](https://preview.ibb.co/m1NyVS/density_Plot.png)
+
+### 4. 2D and 3D vector Field Plots.
+
+Vector Field can be plotted using `Matplotlib` or `Bokeh` as backend.
+
+         ![VectorPlot](https://image.ibb.co/gMA277/vectorplot.png)
+### 5.
+## References
+* [Mayavi](http://code.enthought.com/pages/mayavi-project.html)
+* [Bokeh User Guide](https://bokeh.pydata.org/en/latest/docs/user_guide/quickstart.html#userguide-quickstart)
+* [https://datavizcatalogue.com/methods/density_plot.html](https://datavizcatalogue.com/methods/density_plot.html)
