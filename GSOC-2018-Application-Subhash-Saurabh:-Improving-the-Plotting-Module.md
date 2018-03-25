@@ -71,13 +71,14 @@ Bokeh is a Python interactive visualization library that targets modern web brow
 ### 3. 2D and 3D Density Plots.
 A Density Plot visualizes the distribution of data over a continuous interval or time period. It is a variation of a Histogram that uses kernel smoothing to plot values, allowing for smoother distributions by smoothing out the noise.
 
-         ![DensityPlot](https://preview.ibb.co/m1NyVS/density_Plot.png)
+   ![DensityPlot](https://preview.ibb.co/m1NyVS/density_Plot.png)
 
 ### 4. 2D and 3D vector Field Plots.
 
 Vector Field can be plotted using `Matplotlib` or `Bokeh` as backend.
 
-         ![VectorPlot](https://image.ibb.co/gMA277/vectorplot.png)
+   ![VectorPlot](https://image.ibb.co/gMA277/vectorplot.png)
+
 ### 5.
 ## References
 * [Mayavi](http://code.enthought.com/pages/mayavi-project.html)
