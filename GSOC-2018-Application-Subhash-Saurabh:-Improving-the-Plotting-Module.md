@@ -58,28 +58,87 @@ Here is the list of my pull request.
 * [Fix Problem with substitution and paranthesis handling](https://github.com/sympy/sympy/pull/13734) (**Sympy's Turn**)
 
 ## Project
-### 1. Adding Mayavi as Backend for 3D Plotting.
+### Adding Backends
+#### 1. Adding Mayavi as Backend for 3D Plotting.
  Mayavi is a tool for easy and interactive visualization of data, with seamless integration with Python scientific libraries.
 `Matplotlib` does not work well with volumes (as opposed to surfaces) therefore it is important to add `Mayavi` as a backend.
 The idea to add mayavi was also proposed in issue[#6567](https://github.com/sympy/sympy/issues/6567).
 
 Therefore class `MayaviBackend` will be implemented in plotting/plot.py. Addition of this backend will enable better plotting of `3DContourPlot`.
 
-### 2. Adding Bokeh as Backend for 2D Plotting.
-Bokeh is a Python interactive visualization library that targets modern web browsers for presentation.This was also mentioned in issue [#11469](https://github.com/sympy/sympy/issues/11469).
+#### 2. Adding Bokeh as Backend for 2D Plotting.
+Bokeh is a Python interactive visualization library that targets modern web browsers for presentation.Bokeh can help anyone who would like to quickly and easily create interactive plots, dashboards, and data applications.
 
-### 3. 2D and 3D Density Plots.
+This was also mentioned in issue [#11469](https://github.com/sympy/sympy/issues/11469).
+
+### 3. Adding D3.js Backend
+
+D3.js is a JavaScript library for producing dynamic, interactive data visualizations in web browsers. It makes use of the widely implemented SVG, HTML5, and CSS standards. In contrast to many other libraries, D3.js allows great control over the final visual result.
+
+Initial work was done in PR [#2120](https://github.com/sympy/sympy/pull/2120), so required addition/changes will be made in that.
+
+### Adding various plots
+#### 1. 2D and 3D Density Plots.
 A Density Plot visualizes the distribution of data over a continuous interval or time period. It is a variation of a Histogram that uses kernel smoothing to plot values, allowing for smoother distributions by smoothing out the noise.
+
+Bokeh and Matplotlib backend can be used for 2D density plots while 3D density plots can be plotted using Mayavi
+
+2D density plot
 
    ![DensityPlot](https://preview.ibb.co/m1NyVS/density_Plot.png)
 
-### 4. 2D and 3D vector Field Plots.
+3D density plot
 
-Vector Field can be plotted using `Matplotlib` or `Bokeh` as backend.
+   ![3Ddensityplot](https://preview.ibb.co/bXGb27/3_Ddensityplot.png)
+
+#### 2. 2D and 3D Vector Field Plots and Streamlines.
+
+2D Vector Field can be plotted using `Matplotlib` or `Bokeh` as backend. For 3D we will use mayavi.
+
+2D vectorplot
 
    ![VectorPlot](https://image.ibb.co/gMA277/vectorplot.png)
 
-### 5.
+3D vectorplot
+
+   ![3Dvectorplot](https://image.ibb.co/hctyh7/3_Dvectorfield.png)
+
+#### 3. 3D Contour Plots
+#### 4. 3D Points 
+#### 5. Plotting shapes from geometry class
+
+###Improving textplot so that it can support all kinds of plots using ASCII/Unicode characters right in the terminal
+
+
+### Timeline
+My end-sem exams will get over on 5th May and my college will reopen on 24 July.Therefore I will be able to contribute 40-45 hours weekly to my project. Even after my college opens work load will be fairly less for initial weeks and therefore I will be able to complete my project.
+
+#### Community Bonding Period (23 April - 13 May)
+* During this period I will get myself more familiar with the codebase of plotting module. I will make sure that all unmerged PR relating to my project gets merged with addition/changes if required. During this period I will also discuss the project with the mentors. 
+
+#### Week 1 & 2(14 May - 27 May)
+In these first two week I will add mayavi as a backend for plotting module.
+#### Week 3 & 4 (21 May - 10 June)
+In these two week I will add bokeh as a backend for plotting module.
+#### Week 5 (11 June - 17 June)
+In this week d3.js will be added as a backend by making necessary changes in the PR [#2120](https://github.com/sympy/sympy/pull/2120).
+
+#### Week 6 (18 June - 24 June)
+In this week 2D and 3D density plots will be added.  
+#### Week 7 & 8(25 June - 8 July)
+In this week 2D and 3D vector plot will be added along with 3D contour plots. 
+#### Week 9 & 10(9 July - 22 July)
+In these two weeks plotting of 3D points and different shapes from geometry classes will be added.
+#### Week 11 (23 July - 29 July)
+In this week all documentation will be added.
+#### Week 12 (30 July - 5 August)
+* Any remaining work will be completed.
+#### Week 13 (6 August - 14 August)
+
+**Final Submission** 
+
+### Post Gsoc
+Plotting module currently needs many improvements and additions as mentioned [here](https://github.com/sympy/sympy/wiki/Plotting-capabilities). After Gsoc I plan to implement those features one by one and make other necessary improvements in the plotting module.
 ## References
 * [Mayavi](http://code.enthought.com/pages/mayavi-project.html)
 * [Bokeh User Guide](https://bokeh.pydata.org/en/latest/docs/user_guide/quickstart.html#userguide-quickstart)
