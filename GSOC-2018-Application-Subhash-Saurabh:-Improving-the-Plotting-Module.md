@@ -81,42 +81,35 @@ A Density Plot visualizes the distribution of data over a continuous interval or
 
 Bokeh and Matplotlib backend can be used for 2D density plots while 3D density plots can be plotted using Mayavi.
 
-2D density plot
+Methods `plot_density` and `plot3d_density` and other required classes (2DDensityPlot ,3DDensityPlot etc) will be implemented.
+```
 
-   ![DensityPlot](https://preview.ibb.co/m1NyVS/density_Plot.png)
-
-3D density plot
-
-   ![3Ddensityplot](https://preview.ibb.co/bXGb27/3_Ddensityplot.png)
+```
 
 #### 2. 2D and 3D Vector Field Plots and Streamlines.
 A vector field in the plane (for instance), can be visualised as a collection of arrows with a given magnitude and direction, each attached to a point in the plane
 
 2D Vector Field can be plotted using `Matplotlib` or `Bokeh` as backend. For 3D we will use mayavi.
 
-2D Vector Field Plot
-
-   ![VectorPlot](https://image.ibb.co/gMA277/vectorplot.png)
-
-3D Vector Field Plot
-
-   ![3Dvectorplot](https://image.ibb.co/hctyh7/3_Dvectorfield.png)
+Methods `plot_vector_field` and `plot3d_vector_field` will bw implemented that will plot the vector field.
 
 #### 3. 3D Points
 Request for adding this feature was made in issue [#8855](https://github.com/sympy/sympy/issues/8855).
 Mayavi backend can be used for plotting points in 3D.
+
+A method `plot3d_points` will be implemented that will plot the points in 3D.
  
 #### 4. Plotting shapes from geometry class
-currently ellipse and parabola can be plotted using the plotting module. In this project I plan to implement plotting for polygons (currently a hack is used).
+Currently ellipse and parabola can be plotted using the plotting module. In this project I plan to implement plotting for polygons (currently a hack is used).
 
 ### Animations 
 The plots can be manipulated using matplotlib or mayavi Animation (mayavi is much better).This would help visualise graphs better.Following animations can be provided 
 
-1.Animations showing simple graph operations such as adding/subtracting two plots. 
+1. Animations showing simple graph operations such as adding/subtracting two plots. 
 
-2.Moving along the domain to show the entire graph etc.
+2. Moving along the domain to show the entire graph etc.
 
-3.Variation of function value,slope etc. with x.
+3. Variation of function value,slope etc. with x.
 
 
 ### Timeline
