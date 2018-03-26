@@ -14,7 +14,7 @@
 **Timezone**: IST (UTC +5:30)
 
 ### Personal Background
-My name is Subhash Saurabh a third year undergraduate at IIT Guwahati,India.  I was very much interested in learning Mathematics since my high schools. After joining the university, I got exposed towards the field of Computer Science and I was very much interested in it. Even though my major is in Civil Engineering I have therefore taken many courses related to Computer Science and Mathematics such as Probability and Statistics , Real and Complex Analysis, Data Structures and Algorithms and Machine Learning.I have also taken courses such as Solid Mechanics, Structural Engineering (I & II) that will help me in implementing the project.
+My name is Subhash Saurabh a third year undergraduate at IIT Guwahati,India.  I was very much interested in learning Mathematics since my high schools. After joining the university, I got exposed towards the field of Computer Science and I was very much interested in it. Even though my major is in Civil Engineering I have therefore taken many courses related to Computer Science and Mathematics such as Probability and Statistics , Real and Complex Analysis, Data Structures and Algorithms and Machine Learning.
 
 ## Programming Details
 ### Platform
@@ -71,7 +71,7 @@ Bokeh is a Python interactive visualization library that targets modern web brow
 
 This was also mentioned in issue [#11469](https://github.com/sympy/sympy/issues/11469).
 
-### 3. Adding D3.js Backend
+#### 3. Adding D3.js Backend
 
 D3.js is a JavaScript library for producing dynamic, interactive data visualizations in web browsers. It makes use of the widely implemented SVG, HTML5, and CSS standards. In contrast to many other libraries, D3.js allows great control over the final visual result.
 
@@ -81,7 +81,7 @@ Initial work was done in PR [#2120](https://github.com/sympy/sympy/pull/2120), s
 #### 1. 2D and 3D Density Plots.
 A Density Plot visualizes the distribution of data over a continuous interval or time period. It is a variation of a Histogram that uses kernel smoothing to plot values, allowing for smoother distributions by smoothing out the noise.
 
-Bokeh and Matplotlib backend can be used for 2D density plots while 3D density plots can be plotted using Mayavi
+Bokeh and Matplotlib backend can be used for 2D density plots while 3D density plots can be plotted using Mayavi.
 
 2D density plot
 
@@ -92,22 +92,30 @@ Bokeh and Matplotlib backend can be used for 2D density plots while 3D density p
    ![3Ddensityplot](https://preview.ibb.co/bXGb27/3_Ddensityplot.png)
 
 #### 2. 2D and 3D Vector Field Plots and Streamlines.
+A vector field in the plane (for instance), can be visualised as a collection of arrows with a given magnitude and direction, each attached to a point in the plane
 
 2D Vector Field can be plotted using `Matplotlib` or `Bokeh` as backend. For 3D we will use mayavi.
 
-2D vectorplot
+2D Vector Field Plot
 
    ![VectorPlot](https://image.ibb.co/gMA277/vectorplot.png)
 
-3D vectorplot
+3D Vector Field Plot
 
    ![3Dvectorplot](https://image.ibb.co/hctyh7/3_Dvectorfield.png)
 
-#### 3. 3D Contour Plots
-#### 4. 3D Points 
-#### 5. Plotting shapes from geometry class
+#### 3. 3D Points
+Request for adding this feature was made in issue [#8855](https://github.com/sympy/sympy/issues/8855).
+Mayavi backend can be used for plotting points in 3D.
+ 
+#### 4. Plotting shapes from geometry class
+currently ellipse and parabola can be plotted using the plotting module. In this project I plan to implement plotting for polygons (currently a hack is used).
 
-###Improving textplot so that it can support all kinds of plots using ASCII/Unicode characters right in the terminal
+### Animations 
+The plots can be manipulated using matplotlib or mayavi Animation (mayavi is much better).This would help visualise graphs better.Following animations can be provided 
+1.Animations showing simple graph operations such as adding/subtracting two plots. 
+2.Moving along the domain to show the entire graph etc.
+3.Variation of function value,slope etc. with x.
 
 
 ### Timeline
