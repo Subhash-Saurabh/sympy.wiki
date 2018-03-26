@@ -82,9 +82,6 @@ A Density Plot visualizes the distribution of data over a continuous interval or
 Bokeh and Matplotlib backend can be used for 2D density plots while 3D density plots can be plotted using Mayavi.
 
 Methods `plot_density` and `plot3d_density` and other required classes (2DDensityPlot ,3DDensityPlot etc) will be implemented.
-```
-
-```
 
 #### 2. 2D and 3D Vector Field Plots and Streamlines.
 A vector field in the plane (for instance), can be visualised as a collection of arrows with a given magnitude and direction, each attached to a point in the plane
@@ -100,7 +97,7 @@ Mayavi backend can be used for plotting points in 3D.
 A method `plot3d_points` will be implemented that will plot the points in 3D.
  
 #### 4. Plotting shapes from geometry class
-Currently ellipse and parabola can be plotted using the plotting module. In this project I plan to implement plotting for polygons (currently a hack is used).
+Currently ellipse and parabola can be plotted using the plotting module. In this project I plan to implement plotting for polygons (currently a hack is used) and other remaining shapes.
 
 ### Animations 
 The plots can be manipulated using matplotlib or mayavi Animation (mayavi is much better).This would help visualise graphs better.Following animations can be provided 
@@ -128,16 +125,16 @@ My end-sem exams will get over on 5th May and my college will reopen on 24 July.
 * In this week d3.js will be added as a backend by making necessary changes in the PR [#2120](https://github.com/sympy/sympy/pull/2120).
 
 #### Week 6 & 7 (18 June - 1 July)
-In these two weeks 2D and 3D density plots and vector plots will be added.  
+* In these two weeks 2D and 3D density plots and vector plots will be added.  
 #### Week 8 (2 June - 8 July)
-In this week 3D contour plots and shapes from geometry class will be added . 
+* In this week 3D contour plots and shapes from geometry class will be added . 
 #### Week 9 & 10 (9 July - 22 July)
-In these two weeks animations will be added using mayavi and matplotlib.
+* In these two weeks animations will be added using mayavi and matplotlib.
 #### Week 11 (23 July - 29 July)
 * In this week all documentation will be added.
 * Various examples related to new plotting features will also be added.
 #### Week 12 (30 July - 5 August)
-Any remaining work will be completed.
+* Any remaining work will be completed.
 #### Week 13 (6 August - 14 August)
 
 **Final Submission** 
@@ -146,6 +143,11 @@ Any remaining work will be completed.
 Plotting module currently needs many improvements and additions as mentioned [here](https://github.com/sympy/sympy/wiki/Plotting-capabilities). After Gsoc I plan to implement those features one by one and make other necessary improvements in the plotting module.
 
 ## References
-* [Mayavi](http://code.enthought.com/pages/mayavi-project.html)
-* [Bokeh User Guide](https://bokeh.pydata.org/en/latest/docs/user_guide/quickstart.html#userguide-quickstart)
-* [https://datavizcatalogue.com/methods/density_plot.html](https://datavizcatalogue.com/methods/density_plot.html)
+* [http://code.enthought.com/pages/mayavi-project.html](http://code.enthought.com/pages/mayavi-project.html) -- Mayavi
+* [https://bokeh.pydata.org/en/latest/docs/user_guide/quickstart.html#userguide-quickstart](https://bokeh.pydata.org/en/latest/docs/user_guide/quickstart.html#userguide-quickstart) -- Bokeh
+* [https://datavizcatalogue.com/methods/density_plot.html](https://datavizcatalogue.com/methods/density_plot.html) -- Density Plot
+* [https://matplotlib.org/gallery/images_contours_and_fields/plot_streamplot.html](https://matplotlib.org/gallery/images_contours_and_fields/plot_streamplot.html) -- Vector Plot
+* [https://blog.krastanov.org/2013/05/14/sympy-plots-with-d3-in-ipyhton/](https://blog.krastanov.org/2013/05/14/sympy-plots-with-d3-in-ipyhton/) -- D3.js
+* [https://en.wikipedia.org/wiki/D3.js](https://en.wikipedia.org/wiki/D3.js) -- D3.js
+* [https://matplotlib.org/api/animation_api.html](https://matplotlib.org/api/animation_api.html) -- Matplotlib Animations
+* [http://docs.enthought.com/mayavi/mayavi/mlab_animating.html](http://docs.enthought.com/mayavi/mayavi/mlab_animating.html) -- Animations mayavi
