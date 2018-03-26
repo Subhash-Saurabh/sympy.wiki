@@ -111,8 +111,11 @@ currently ellipse and parabola can be plotted using the plotting module. In this
 
 ### Animations 
 The plots can be manipulated using matplotlib or mayavi Animation (mayavi is much better).This would help visualise graphs better.Following animations can be provided 
+
 1.Animations showing simple graph operations such as adding/subtracting two plots. 
+
 2.Moving along the domain to show the entire graph etc.
+
 3.Variation of function value,slope etc. with x.
 
 
@@ -122,7 +125,7 @@ My end-sem exams will get over on 5th May and my college will reopen on 24 July.
 #### Community Bonding Period (23 April - 13 May)
 * During this period I will get myself more familiar with the codebase of plotting module. I will make sure that all unmerged PR relating to my project gets merged with addition/changes if required. During this period I will also discuss the project with the mentors. 
 
-#### Week 1 & 2(14 May - 27 May)
+#### Week 1 & 2 (14 May - 27 May)
 * In these first two week I will add mayavi as a backend for plotting module.
 * All the existing 3dplots will be plotted by mayavi. 
 #### Week 3 & 4 (21 May - 10 June)
@@ -131,12 +134,12 @@ My end-sem exams will get over on 5th May and my college will reopen on 24 July.
 #### Week 5 (11 June - 17 June)
 * In this week d3.js will be added as a backend by making necessary changes in the PR [#2120](https://github.com/sympy/sympy/pull/2120).
 
-#### Week 6 (18 June - 24 June)
-In this week 2D and 3D density plots will be added.  
-#### Week 7 & 8(25 June - 8 July)
-In this week 2D and 3D vector plot will be added along with 3D contour plots. 
-#### Week 9 & 10(9 July - 22 July)
-In these two weeks plotting of 3D points and different shapes from geometry classes will be added.
+#### Week 6 & 7 (18 June - 1 July)
+In these two weeks 2D and 3D density plots and vector plots will be added.  
+#### Week 8 (2 June - 8 July)
+In this week 3D contour plots and shapes from geometry class will be added . 
+#### Week 9 & 10 (9 July - 22 July)
+In these two weeks animations will be added using mayavi and matplotlib.
 #### Week 11 (23 July - 29 July)
 * In this week all documentation will be added.
 * Various examples related to new plotting features will also be added.
